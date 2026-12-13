@@ -77,12 +77,16 @@ export function AuditLogViewer() {
     // fetchStores is async; its setState calls run after an await, not synchronously in the effect body
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchStores();
+    // Run once on mount; fetchStores is recreated on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     // fetchLogs is async; its setState calls run after an await, not synchronously in the effect body
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchLogs();
+    // The deps list every value fetchLogs reads; fetchLogs itself is recreated on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedStoreId, selectedEntityType, selectedAction, currentPage]);
 
   const getActionColor = (action: string) => {

@@ -14,14 +14,6 @@ type TimesheetEntryRow = {
   hours: number;
 };
 
-type EmployeeRow = {
-  id: string;
-  first_name: string;
-  last_name: string;
-  hiring_date: string;
-  firing_date: string | null;
-};
-
 function unauthorized() {
   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 }

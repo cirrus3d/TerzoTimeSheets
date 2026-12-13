@@ -250,6 +250,8 @@ export function ReadonlyTimesheetsViewer({ storeId }: ReadonlyTimesheetsViewerPr
     } else {
       fetchMonthly();
     }
+    // The deps list every value the fetch functions read; the functions are recreated on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedEmployeeId, date, weekStart, monthStart, viewMode]);
 
   const dailyTotalHours = useMemo(() => {

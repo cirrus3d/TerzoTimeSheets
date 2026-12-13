@@ -59,7 +59,7 @@ export function LoginForm() {
       }
 
       // Proceed with login if Turnstile verification passed
-      const { data, error: signInError } = await supabase.auth.signInWithPassword({
+      const { error: signInError } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
@@ -75,9 +75,10 @@ export function LoginForm() {
         await new Promise(resolve => setTimeout(resolve, 100));
         
         // Force a hard reload to ensure middleware runs
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
         window.location.href = '/dashboard';
       }
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred');
       turnstileRef.current?.reset();
       setTurnstileToken(null);

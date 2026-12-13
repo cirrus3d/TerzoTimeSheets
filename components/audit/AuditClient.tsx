@@ -5,7 +5,7 @@ import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { AuditLogViewer } from '@/components/audit/AuditLogViewer';
 
 export function AuditClient() {
-  const [selectedStoreId, setSelectedStoreId] = useState<string>('');
+  const [, setSelectedStoreId] = useState<string>('');
 
   return (
     <div className="min-h-screen bg-gray-50">
